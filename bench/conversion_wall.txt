@@ -1,0 +1,8 @@
+Direct .NET Process start->exit wall time, 12-page 200DPI PDF, alternating separate runs
+Rust (pdftool-rust-proto.exe --bench): 352.1, 360.7, 354.8 ms -> median 354.8 ms
+Python (base 3.11 + venv site-packages, bench_py_mem.py): 1082.9, 1086.4, 1061.6 ms -> median 1082.9 ms
+
+Python in-process memory (GetProcessMemoryInfo): after import WS 41.7-41.9 MB; peak WS 70.0-70.2 MB; peak pagefile 79.7-79.8 MB
+Rust peak (10 ms sampling of the bench process): working set 50.8-57.6 MB, private 50.6-51.4 MB
+Python PNG total: 1,934,608 bytes; Rust PNG total: 4,543,325 bytes (200DPI, 12 pages, fast/adaptive)
+Rust PNG default compression (level 6): 2,306,258 bytes, convert_ms 1036 (vs fast 276-290 ms)
